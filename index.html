@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET (UG) 2026 — Score Card</title>
+    <style>
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        /* Top Portal Header Banners */
+        .portal-header {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .left-gov-brand {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        .center-exam-title {
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        .right-nta-logos {
+            text-align: right;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        /* Dark Blue Horizontal Bar Decoration */
+        .decor-blue-bar {
+            background-color: #002c54;
+            height: 42px;
+            width: 100%;
+        }
+
+        /* Main View Result Form Card Wrapper */
+        .form-container-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 380px;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        .captcha-box-card {
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #ddd;
+            background-color: #ffffff;
+            box-shadow: 0px 1px 3px rgba(0,0,0,0.05);
+        }
+        .card-blue-header {
+            background-color: #002c54;
+            color: #ffffff;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .card-blue-header::before {
+            content: "🔒";
+            margin-right: 8px;
+            font-size: 14px;
+        }
+        .card-body-inputs {
+            padding: 25px 20px;
+        }
+
+        /* Input Alignment Rows */
+        .input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .label-text {
+            width: 35%;
+            font-size: 13px;
+            text-align: right;
+            padding-right: 15px;
+            color: #333;
+        }
+        .label-subtext {
+            display: block;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        .captcha-input-field {
+            width: 65%;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        /* Captcha String Display Area */
+        .captcha-display-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .captcha-code-block {
+            background-color: #000080;
+            color: #ffffff;
+            font-family: "Courier New", monospace;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            padding: 4px 12px;
+            user-select: none;
+            border-radius: 2px;
+        }
+        .refresh-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #4caf50;
+            padding: 0 5px;
+        }
+
+        /* Interactive Buttons */
+        .submit-btn-row {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .submit-green-btn {
+            background-color: #1b5e20;
+            color: white;
+            border: none;
+            padding: 8px 30px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        .submit-green-btn:hover {
+            background-color: #144517;
+        }
+
+        /* Bottom Sticky Informational Footer */
+        .portal-footer {
+            background-color: #002c54;
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 15px;
+            font-size: 12px;
+            width: 100%;
+        }
+
+        /* Utility Hide Class for Form Swapping */
+        .hidden-element {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Wrapper content to be toggled after successful authorization -->
+    <div id="auth-portal-view">
+        <!-- Top Portal Header Banners -->
+        <header class="portal-header">
+            <div class="left-gov-brand">
+                <strong>Department of Higher Education</strong><br>
+                Ministry of Education<br>
+                Government of India
+            </div>
+            <div class="center-exam-title">
+                NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) &ndash; 2026<br>
+                Score Card
+            </div>
+            <div class="right-nta-logos">
+                <strong>राष्ट्रीय परीक्षा एजेंसी</strong><br>
+                National Testing Agency<br>
+                <strong>राष्ट्रीय आयुर्विज्ञान आयोग</strong><br>
+                National Medical Commission
+            </div>
+        </header>
+
+        <!-- Dark Blue Decoration Navigation Strip -->
+        <div class="decor-blue-bar"></div>
+
+        <!-- Main Form Area Wrapper -->
+        <main class="form-container-area">
+            <div class="captcha-box-card">
+                <div class="card-blue-header">View Result</div>
+                <div class="card-body-inputs">
+                    
+                    <!-- Captcha Code Input Entry Row -->
+                    <div class="input-row">
+                        <div class="label-text">
+                            Enter CAPTCHA
+                            <span class="label-subtext">(case sensitive) :</span>
+                        </div>
+                        <input type="text" id="user-captcha-input" class="captcha-input-field" autocomplete="off" maxlength="6">
+                    </div>
+
+                    <!-- Generated Static Target String Display Row -->
+                    <div class="input-row">
+                        <div class="label-text">CAPTCHA :</div>
+                        <div class="captcha-display-wrapper">
+                            <div class="captcha-code-block" id="generated-captcha-text">YT65q6</div>
+                            <button type="button" class="refresh-btn" onclick="generateFreshCaptcha()" title="Refresh Captcha">🔄</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger Button Layout -->
+                    <div class="submit-btn-row">
+                        <button type="button" class="submit-green-btn" onclick="validateFormSubmission()">Submit</button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- Informational Hosting Footer Bar -->
+        <footer class="portal-footer">
+            This site is designed and hosted by NIC PEP Division. The contents are provided by NTA. For any further information, please contact NTA.
+        </footer>
+    </div>
+
+    <!-- Logic Engine Script -->
+    <script>
+        // Array container values used to quickly loop random static captcha mock phrases
+        const captchaPool = ["YT65q6", "r8Yf3q", "m9Bw2k", "p4Kx7s", "t2Nx9v"];
+        
+        function generateFreshCaptcha() {
+            const currentText = document.getElementById('generated-captcha-text').innerText;
+            let targetText = currentText;
+            
+            // Loops logic tracking helper sequence ensuring a text update rotation occurs cleanly
+            while (targetText === currentText) {
+                targetText = captchaPool[Math.floor(Math.random() * captchaPool.length)];
+            }
+            document.getElementById('generated-captcha-text').innerText = targetText;
+        }
+
+        function validateFormSubmission() {
+            const enteredValue = document.getElementById('user-captcha-input').value.trim();
+            const expectedValue = document.getElementById('generated-captcha-text').innerText.trim();
+
+            if (enteredValue === "") {
+                alert("Please enter the CAPTCHA security string characters.");
+                return;
+            }
+
+            if (enteredValue !== expectedValue) {
+                alert("Invalid CAPTCHA security string data entered. Please check characters precisely or click refresh.");
+                generateFreshCaptcha();
+                return;
+            }
+
+            // Success Transition: Clear structural page container frame layout cleanly
+            document.getElementById('auth-portal-view').classList.add('hidden-element');
+
+            // =========================================================================
+            // PASTE THE ENTIRE PREVIOUS SCORECARD JAVASCRIPT CODE IN THE SPACE BELOW
+            // =========================================================================
+            
+            // function drawResultCard() {
+    // Check if the result container already exists to avoid duplicate stacking on multiple clicks
+    if (document.getElementById('neet-scorecard-container')) {
+        return; 
+    }
+
+    // 1. Inject the structural stylesheet rules safely into the document head
+    const style = document.createElement('style');
+    style.id = 'scorecard-inline-styles';
+    style.textContent = `
+        .scorecard-wrapper {
+            font-family: Arial, sans-serif;
+            margin: 20px auto;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.4;
+            max-width: 1000px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            background: #fff;
+        }
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .header-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .actions-bar {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        .btn {
+            padding: 6px 15px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        .btn-print { background-color: #d9534f; }
+        .btn-close { background-color: #00bcd4; }
+        
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        table.data-table th, table.data-table td {
+            border: 1px solid #ccc;
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        table.data-table th {
+            background-color: #f9f9f9;
+        }
+        .section-heading {
+            background-color: #f5f5f5;
+            text-align: center;
+            font-weight: bold;
+            padding: 6px;
+            border: 1px solid #ccc;
+        }
+        .photo-container {
+            text-align: center;
+        }
+        .photo-box {
+            width: 110px;
+            height: 130px;
+            border: 1px solid #999;
+            object-fit: cover;
+        }
+        .barcode-box {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+        .info-section {
+            margin-top: 20px;
+            font-size: 12px;
+        }
+        .info-title {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .info-list {
+            padding-left: 20px;
+            margin: 0 0 15px 0;
+        }
+        .info-list li {
+            margin-bottom: 4px;
+        }
+        .signature-area {
+            float: right;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .signature-box {
+            width: 150px;
+            height: 50px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .clear { clear: both; }
+        .formula-box {
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .formula-line {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            padding: 0 10px;
+        }
+    `;
+    
+    // Append styles only if they don't exist yet
+    if (!document.getElementById('scorecard-inline-styles')) {
+        document.head.appendChild(style);
+    }
+
+    // 2. Generate the dynamic HTML structural markup
+    const htmlContent = `
+        <div class="scorecard-wrapper" id="neet-scorecard-container">
+            <!-- Action Buttons -->
+            <div class="actions-bar">
+                <button class="btn btn-print" onclick="window.print()">Print</button>
+                <button class="btn btn-close" onclick="document.getElementById('neet-scorecard-container').remove()">Close</button>
+            </div>
+
+            <!-- Top Header Section -->
+            <table class="header-table">
+                <tr>
+                    <td style="width: 25%; text-align: left;">
+                        <strong>Department of Higher Education</strong><br>
+                        Ministry of Education<br>
+                        Government of India
+                    </td>
+                    <td class="header-title" style="width: 50%;">
+                        NATIONAL ELIGIBILITY CUM ENTRANCE TEST (UG) &ndash; 2026<br>
+                        Score Card
+                    </td>
+                    <td style="width: 25%; text-align: right;">
+                        <strong>राष्ट्रीय परीक्षा एजेंसी</strong><br>
+                        National Testing Agency<br>
+                        <strong>राष्ट्रीय आयुर्विज्ञान आयोग</strong><br>
+                        National Medical Commission
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Candidate Profile Grid -->
+            <table class="data-table">
+                <tr>
+                    <td style="width: 18%;"><strong>Roll Number</strong></td>
+                    <td style="width: 22%;">4413104136</td>
+                    <td style="width: 18%;"><strong>Application Number</strong></td>
+                    <td style="width: 22%;">260410023072</td>
+                    <td rowspan="4" style="width: 20%; text-align: center;">
+                        <img src="photo1.jpg" alt="Barcode" class="barcode-box">
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Candidate's Name</strong></td>
+                    <td colspan="3">WASEEM KHAN</td>
+                </tr>
+                <tr>
+                    <td><strong>Mother's Name</strong></td>
+                    <td>JARINA</td>
+                    <td><strong>Date of Birth (DD/MM/YYYY)</strong></td>
+                    <td>02/01/2008</td>
+                </tr>
+                <tr>
+                    <td><strong>Father's Name</strong></td>
+                    <td>AYYUB KHAN</td>
+                    <td><strong>Gender</strong></td>
+                    <td>Male</td>
+                </tr>
+                <tr>
+                    <td><strong>Person with benchmark disability</strong></td>
+                    <td>NO</td>
+                    <td><strong>Nationality</strong></td>
+                    <td>Indian</td>
+                    <td class="photo-container" style="border-top: none;">
+                        <img src="photo2.jpg" alt="Candidate Photograph" class="photo-box"><br>
+                        <span style="font-size: 8px; color: #666;">C7406E1C092BCBC1B5AA40CC405544B</span>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Performance Metrics Table -->
+            <div class="section-heading">Percentile obtained</div>
+            <table class="data-table" style="margin-top: -1px;">
+                <tr>
+                    <td style="width: 40%;"><strong>Biology (Botany & Zoology)</strong></td>
+                    <td>65.9018098</td>
+                </tr>
+                <tr>
+                    <td><strong>Chemistry</strong></td>
+                    <td>86.2992807</td>
+                </tr>
+                <tr>
+                    <td><strong>Physics</strong></td>
+                    <td>75.9478373</td>
+                </tr>
+                <tr>
+                    <td><strong>Percentile (Based on total marks obtained)</strong></td>
+                    <td>75.9126354</td>
+                </tr>
+                <tr>
+                    <td><strong>Percentile (Based on total marks obtained) in words</strong></td>
+                    <td>Seventy Five point Nine One Two Six Three Five Four Only</td>
+                </tr>
+                <tr>
+                    <td><strong>Total marks obtained (out of 720)</strong></td>
+                    <td>331</td>
+                </tr>
+                <tr>
+                    <td><strong>Total marks obtained (out of 720) in words</strong></td>
+                    <td>Three Hundred Thirty One Only</td>
+                </tr>
+            </table>
+
+            <!-- Ranking / Category Matrix -->
+            <table class="data-table">
+                <tr style="background-color: #f9f9f9; font-weight: bold;">
+                    <td style="width: 25%;">NEET All-India Rank</td>
+                    <td style="width: 35%;">Category</td>
+                    <td style="width: 15%;">Category rank</td>
+                    <td style="width: 10%;">PwBD</td>
+                    <td style="width: 15%;">Category-PwBD rank</td>
+                </tr>
+                <tr>
+                    <td>481580</td>
+                    <td>OBC- NCL (Central List)</td>
+                    <td>217557</td>
+                    <td>NO</td>
+                    <td>----</td>
+                </tr>
+            </table>
+
+            <!-- Regulatory Guidelines & Cut-off Matrix -->
+            <div class="section-heading">Cut-off percentile and marks as per NMC/DCI/NCISM regulations</div>
+            <table class="data-table" style="margin-top: -1px; text-align: center; font-size: 11px;">
+                <tr style="background-color: #f9f9f9; font-weight: bold;">
+                    <td>Category</td>
+                    <td>Cut off percentile</td>
+                    <td>Cut off marks</td>
+                    <td>Number of candidates</td>
+                    <td>Category</td>
+                    <td>Cut off percentile</td>
+                    <td>Cut off marks</td>
+                    <td>Number of candidates</td>
+                </tr>
+                <tr>
+                    <td><strong>UR/EWS</strong></td>
+                    <td>50<sup>th</sup> Percentile</td>
+                    <td>715-213</td>
+                    <td>996935</td>
+                    <td><strong>UR/EWS-PwBD</strong></td>
+                    <td>45<sup>th</sup> Percentile</td>
+                    <td>212-194</td>
+                    <td>480</td>
+                </tr>
+                <tr>
+                    <td><strong>OBC</strong></td>
+                    <td>40<sup>th</sup> Percentile</td>
+                    <td>212-177</td>
+                    <td>81111</td>
+                    <td><strong>OBC-PwBD</strong></td>
+                    <td>40<sup>th</sup> Percentile</td>
+                    <td>193-177</td>
+                    <td>185</td>
+                </tr>
+                <tr>
+                    <td><strong>SC</strong></td>
+                    <td>40<sup>th</sup> Percentile</td>
+                    <td>212-177</td>
+                    <td>29947</td>
+                    <td><strong>SC-PwBD</strong></td>
+                    <td>40<sup>th</sup> Percentile</td>
+                    <td>193-177</td>
+                    <td>64</td>
+                </tr>
+                <tr>
+                    <td><strong>ST</strong></td>
+                    <td>40<sup>th</sup> Percentile</td>
+                    <td>212-177</td>
+                    <td>12452</td>
+                    <td><strong>ST-PwBD</strong></td>
+                    <td>40<sup>th</sup> Percentile</td>
+                    <td>191-178</td>
+                    <td>11</td>
+                </tr>
+            </table>
+
+            <!-- Declaration Dates & Verification Signature -->
+            <div style="margin-top: 15px;">
+                <div style="float: left; font-weight: bold;">
+                    DATE OF EXAM: 21 June 2026<br>
+                    DATE OF DECLARATION OF RESULT: 16.07.2026
+                </div>
+                <div class="signature-area">
+                    <img src="photo3.jpg" alt="Director Signature" class="signature-box"><br>
+                    <strong>Director (Exams), NTA</strong>
+                </div>
+                <div class="clear"></div>
+            </div>
+
+            <!-- Crucial Candidate Directives -->
+            <div class="info-section">
+                <div class="info-title">IMPORTANT INFORMATION:</div>
+                <ol class="info-list">
+                    <li>Candidate particulars have been indicated as mentioned by her/him in the online Application Form, which is subject to verification by the admitting authorities. NTA does not change any particulars of the candidates post submission of application form.</li>
+                    <li>Candidate, if found submitting wrong information or tampering with this Score Card at any stage, will be considered as using unfair practices. NTA will cancel the candidature and take legal action as per the provision of Public Examinations (Prevention of Unfair Means) Act, 2024.</li>
+                    <li>Under the UR Category, the candidates from other categories i.e. General-EWS, OBC, SC, ST, and PwBD but meeting UR-cut off percentile are also included.</li>
+                    <li>In case of two or more candidates obtaining equal marks in NEET (UG) - 2026, the inter-se-merit of such candidates has been determined as per Chapter 8 {Point 2} of Information Bulletin of NEET (UG) -2026 to generate NEET All-India Rank.</li>
+                    <li>NTA has declared only NEET All-India Rank. Counselling authorities will invite applications from the successful candidates and prepare their own merit list as per their rules based on the All-India Rank. Candidates may apply to the designated counselling authorities as per their eligibility. NTA has no role to play in this exercise.</li>
+                    <li>Details of the various counselling authorities are given in Appendix II of the Information Bulletin. The same may also be confirmed from respective websites. Although, due care has been taken to put their correct addresses and contact details, NTA is not responsible for any changes therein.</li>
+                    <li>In the NEET (UG) – 2026 result, the category of the candidates is as per details submitted by them in the online application form. In case, if the category of candidate falls under any other category in the State category list, candidates may apply to designated Counselling Authorities with their category as per State Category List and designated Counselling Authorities will verify the same. The same is the case with domicile. Domicile will be governed by respective admitting authority rules.</li>
+                    <li>Qualified Candidates having Benchmark Disabilities may refer to Information Bulletin specifically Chapter 7. It may be noted that the eligibility in the examination under the category "Persons with Disability" is purely provisional to appear in the examination and does NOT guarantee a seat to the candidate under the respective category. The candidature for admission to MBBS program under PwBD category under various colleges will be governed as per relevant NMC guidelines.</li>
+                    <li>Qualifying in NEET (UG) - 2026 does not confer any right for admission to Medical/Dental Colleges. Selection of qualified candidates in NEET (UG) - 2026 for admission to Medical/Dental Colleges is subject to merit position and satisfying the admission criteria as laid down in the rules of the Central Government/State Government /Universities / Institutions concerned.</li>
+                    <li>Candidates are advised to preserve their score-card copy for any future reference.</li>
+                </ol>
+
+                <div style="font-weight: bold; margin-top: 10px;">Note:</div>
+                <ol class="info-list" style="list-style-type: decimal;">
+                    <li>Percentile are based on the relative performance of all those who appeared for the examination.</li>
+                    <li>The percentile of a candidate has been calculated as follows:
+                        <div class="formula-box">
+                            <span class="formula-line">100 X Number of candidates appeared in the examination with raw score LESS than the candidate</span><br>
+                            <span>Total number of candidates appeared in the examination</span>
+                        </div>
+                    </li>
+                    <li>The percentile is NOT the same as the percentage of marks obtained.</li>
+                    <li>Total percentile is NOT an aggregate or average of the percentile of individual subjects.</li>
+                </ol>
+            </div>
+        </div>
+    `;
+
+    // 3. Mount the layout container onto the DOM target safely inside the execution flow
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = htmlContent;
+    document.body.appendChild(wrapper.firstChild);
+}
+            
+            // Example Trigger Call:
+            if (typeof drawResultCard === "function") {
+                drawResultCard();
+            } else {
+                // If you just paste the raw injection body logic directly here, it will automatically execute!
+                console.log("Validation Successful: Main container scorecard logic target reached successfully.");
+            }
+        }
+    </script>
+</body>
+</html>
